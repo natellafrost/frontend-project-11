@@ -14,6 +14,7 @@ const state = proxy({
   feeds: [],
   posts: [],
   error: null,
+  success: null,
   validating: false,
   loading: false,
   focus: false,
@@ -55,6 +56,7 @@ form.addEventListener('submit', (e) => {
   const url = input.value.trim();
 
   state.error = null;
+  state.success = null;
   state.validating = true;
 
   const schema = createSchema(state.feeds.map((f) => f.url));
@@ -71,6 +73,7 @@ form.addEventListener('submit', (e) => {
       addNewPosts(feedId, posts);
       input.value = '';
       state.focus = true;
+      state.success = i18next.t('success.loaded');
       trackFeed(feedId);
     })
     .catch((err) => {

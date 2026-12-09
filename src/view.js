@@ -6,6 +6,7 @@ const initView = (state) => {
   const input = document.querySelector('#rss-url');
   const submit = document.querySelector('#rss-submit');
   const errorEl = document.querySelector('#rss-error');
+  const successEl = document.querySelector('#rss-success');
   const label = document.querySelector('label[for="rss-url"]');
 
   const feedsContainer = document.querySelector('#feeds-container');
@@ -35,6 +36,14 @@ const initView = (state) => {
     } else {
       errorEl.classList.add('hidden');
       errorEl.textContent = '';
+    }
+
+    if (snap.success) {
+        successEl.textContent = snap.success;
+        successEl.classList.remove('hidden');
+    } else {
+        successEl.classList.add('hidden');
+        successEl.textContent = '';
     }
 
     if (snap.error) {

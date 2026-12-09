@@ -1,2 +1,5 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/forms";
+
+@source "../index.html";
+@source "./**/*.{js,html}";

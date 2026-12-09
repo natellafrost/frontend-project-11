@@ -10,6 +10,7 @@
     "lint": "oxlint src"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "@tailwindcss/forms": "^0.5.11",
     "@vitejs/devtools": "^0.8.3",
     "@vitejs/devtools-rolldown": "^0.8.3",
