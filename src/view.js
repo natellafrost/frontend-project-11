@@ -1,13 +1,20 @@
 import { subscribe, snapshot } from 'valtio/vanilla';
+import i18next from './i18n.js';
 
 const initView = (state) => {
   const form = document.querySelector('#rss-form');
   const input = document.querySelector('#rss-url');
   const submit = document.querySelector('#rss-submit');
   const errorEl = document.querySelector('#rss-error');
+  const label = document.querySelector('label[for="rss-url"]');
 
   const render = () => {
     const snap = snapshot(state);
+
+    // тексты интерфейса
+    label.textContent = i18next.t('form.label');
+    input.placeholder = i18next.t('form.placeholder');
+    submit.textContent = i18next.t('form.submit');
 
     // ошибка
     if (snap.error) {
@@ -18,7 +25,7 @@ const initView = (state) => {
       errorEl.textContent = '';
     }
 
-    // подсветка рамки
+    // подсветка
     if (snap.error) {
       input.classList.add('border-red-500');
       input.classList.remove('border-gray-300');
@@ -27,10 +34,10 @@ const initView = (state) => {
       input.classList.add('border-gray-300');
     }
 
-    // блокировка кнопки
+    // блокировка
     submit.disabled = snap.validating;
 
-    // фокус после успешного добавления
+    // фокус
     if (snap.focus) {
       input.focus();
       state.focus = false;
@@ -38,7 +45,7 @@ const initView = (state) => {
   };
 
   subscribe(state, render);
-  render(); // первичная отрисовка
+  render();
 
   return { form, input };
 };

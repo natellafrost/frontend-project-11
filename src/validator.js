@@ -1,12 +1,14 @@
+import i18next from './i18n.js';
+
 import * as yup from 'yup';
 
 export default (feeds) =>
   yup
     .string()
-    .required('Не должно быть пустым')
-    .url('Ссылка должна быть валидным URL')
+    .required()
+    .url()
     .test(
       'unique',
-      'RSS уже существует',
+      () => i18next.t('errors.duplicate'),
       (value) => !feeds.includes(value)
     );

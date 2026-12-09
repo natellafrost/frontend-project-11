@@ -19,6 +19,7 @@
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",
+    "i18next": "^27.2.11",
     "tailwindcss": "^4.3.5",
     "valtio": "^2.3.2",
     "yup": "^1.7.1"

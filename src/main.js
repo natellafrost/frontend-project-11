@@ -1,3 +1,4 @@
+import './i18n.js';
 import './style.css';
 import { proxy } from 'valtio/vanilla';
 import initView from './view.js';
@@ -24,7 +25,6 @@ form.addEventListener('submit', (e) => {
   schema
     .validate(url)
     .then(() => {
-      // Валидация прошла — добавляем фид (на этом шаге просто в массив)
       state.feeds.push(url);
       input.value = '';
       state.focus = true;
