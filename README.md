@@ -7,6 +7,10 @@
 Учебный проект Хекслета: https://ru.hexlet.io/programs/frontend
 Как это должно работать: https://files.hexlet.app/a/n1wvjd
 
+## Демо
+
+https://frontend-project-11-ten-peach.vercel.app
+
 ## Стек
 
 - JavaScript
