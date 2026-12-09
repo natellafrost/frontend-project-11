@@ -2,11 +2,13 @@ import './i18n.js';
 import './style.css';
 import { proxy } from 'valtio/vanilla';
 import axios from 'axios';
+import i18next from './i18n.js';
 import initView from './view.js';
 import createSchema from './validator.js';
 import parseRss from './parser.js';
 
 const PROXY = 'https://allorigins.hexlet.app/get?disableCache=true&url=';
+const UPDATE_INTERVAL = 5000;
 
 const state = proxy({
   feeds: [],
@@ -18,6 +20,35 @@ const state = proxy({
 });
 
 const { form, input } = initView(state);
+
+const fetchFeed = (url) =>
+  axios
+    .get(`${PROXY}${encodeURIComponent(url)}`, { timeout: 10000 })
+    .then((response) => parseRss(response.data.contents));
+
+const addNewPosts = (feedId, posts) => {
+  const existingLinks = new Set(
+    state.posts.filter((p) => p.feedId === feedId).map((p) => p.link)
+  );
+  const newPosts = posts
+    .filter((p) => !existingLinks.has(p.link))
+    .map((post) => ({ ...post, id: crypto.randomUUID(), feedId }));
+  state.posts.push(...newPosts);
+};
+
+const trackFeed = (feedId) => {
+  const feed = state.feeds.find((f) => f.id === feedId);
+  if (!feed) return;
+
+  fetchFeed(feed.url)
+    .then(({ posts }) => addNewPosts(feedId, posts))
+    .catch(() => {
+      // ошибки автообновления не показываем пользователю
+    })
+    .finally(() => {
+      setTimeout(() => trackFeed(feedId), UPDATE_INTERVAL);
+    });
+};
 
 form.addEventListener('submit', (e) => {
   e.preventDefault();
@@ -32,21 +63,15 @@ form.addEventListener('submit', (e) => {
     .validate(url)
     .then(() => {
       state.loading = true;
-      return axios.get(`${PROXY}${encodeURIComponent(url)}`, {
-        timeout: 10000,
-      });
+      return fetchFeed(url);
     })
-    .then((response) => {
-      const { feed, posts } = parseRss(response.data.contents);
+    .then(({ feed, posts }) => {
       const feedId = crypto.randomUUID();
-
       state.feeds.push({ id: feedId, url, ...feed });
-      state.posts.push(
-        ...posts.map((post) => ({ ...post, id: crypto.randomUUID(), feedId }))
-      );
-
+      addNewPosts(feedId, posts);
       input.value = '';
       state.focus = true;
+      trackFeed(feedId);
     })
     .catch((err) => {
       if (err.name === 'ValidationError') {
