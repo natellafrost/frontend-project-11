@@ -1,6 +1,7 @@
 # RSS агрегатор
 
 [![hexlet-check](https://github.com/natellafrost/frontend-project-11/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/natellafrost/frontend-project-11/actions)
+[![Lint](https://github.com/natellafrost/frontend-project-11/actions/workflows/lint.yml/badge.svg)](https://github.com/natellafrost/frontend-project-11/actions/workflows/lint.yml)
 
 После проекта вы сможете уверенно работать с DOM, Vite, Tailwind CSS, AJAX, валидациями и деплоить проект
 
