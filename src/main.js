@@ -32,7 +32,7 @@ const addNewPosts = (feedId, posts) => {
   );
   const newPosts = posts
     .filter((p) => !existingLinks.has(p.link))
-    .map((post) => ({ ...post, id: crypto.randomUUID(), feedId }));
+    .map((post) => ({ ...post, id: crypto.randomUUID(), feedId, seen: false }));
   state.posts.push(...newPosts);
 };
 

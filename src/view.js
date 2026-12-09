@@ -12,8 +12,12 @@ const initView = (state) => {
   const feedsList = document.querySelector('#feeds-list');
   const postsContainer = document.querySelector('#posts-container');
   const postsList = document.querySelector('#posts-list');
-  const feedsTitle = feedsContainer.querySelector('h2');
-  const postsTitle = postsContainer.querySelector('h2');
+
+  const modal = document.querySelector('#modal');
+  const modalTitle = document.querySelector('#modal-title');
+  const modalDescription = document.querySelector('#modal-description');
+  const modalLink = document.querySelector('#modal-link');
+  const modalClose = document.querySelector('#modal-close');
 
   const render = () => {
     const snap = snapshot(state);
@@ -22,8 +26,8 @@ const initView = (state) => {
     input.placeholder = i18next.t('form.placeholder');
     submit.textContent = i18next.t('form.submit');
 
-    feedsTitle.textContent = i18next.t('sections.feeds');
-    postsTitle.textContent = i18next.t('sections.posts');
+    feedsContainer.querySelector('h2').textContent = i18next.t('sections.feeds');
+    postsContainer.querySelector('h2').textContent = i18next.t('sections.posts');
 
     if (snap.error) {
       errorEl.textContent = snap.error;
@@ -61,16 +65,50 @@ const initView = (state) => {
       )
       .join('');
 
+    const previewText = i18next.t('post.preview');
+
     postsList.innerHTML = snap.posts
       .map(
         (post) => `
-          <li class="bg-white p-3 rounded shadow">
+          <li class="bg-white p-3 rounded shadow flex justify-between items-center"
+              data-seen="${post.seen ? 'true' : 'false'}"
+              data-post-id="${post.id}">
             <a href="${post.link}" target="_blank" rel="noopener noreferrer"
-               class="text-blue-600 hover:underline font-medium">${post.title}</a>
+               class="text-blue-600 hover:underline ${post.seen ? '' : 'font-bold'}">${post.title}</a>
+            <button
+              type="button"
+              class="preview-btn ml-2 bg-gray-200 hover:bg-gray-300 text-gray-800 px-3 py-1 rounded transition"
+              data-post-id="${post.id}"
+            >${previewText}</button>
           </li>`
       )
       .join('');
   };
+
+  postsList.addEventListener('click', (e) => {
+    const btn = e.target.closest('.preview-btn');
+    if (!btn) return;
+    const postId = btn.dataset.postId;
+    const post = state.posts.find((p) => p.id === postId);
+    if (!post) return;
+
+    modalTitle.textContent = post.title;
+    modalDescription.textContent = post.description;
+    modalLink.href = post.link;
+    modal.showModal();
+
+    // помечаем как прочитанный
+    post.seen = true;
+  });
+
+  modalClose.addEventListener('click', () => {
+    modal.close();
+  });
+
+  modal.addEventListener('click', (e) => {
+    // клик по backdrop — закрыть
+    if (e.target === modal) modal.close();
+  });
 
   subscribe(state, render);
   render();
