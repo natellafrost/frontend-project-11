@@ -10,6 +10,14 @@ import parseRss from './parser.js';
 const PROXY = 'https://allorigins.hexlet.app/get?disableCache=true&url=';
 const UPDATE_INTERVAL = 5000;
 
+let idCounter = 0;
+// crypto.randomUUID доступен только в защищённом контексте (https/localhost),
+// а приложение может открываться по http — используем запасной вариант.
+const uniqueId = () => {
+  idCounter += 1;
+  return `${Date.now()}-${idCounter}`;
+};
+
 const state = proxy({
   feeds: [],
   posts: [],
@@ -33,7 +41,7 @@ const addNewPosts = (feedId, posts) => {
   );
   const newPosts = posts
     .filter((p) => !existingLinks.has(p.link))
-    .map((post) => ({ ...post, id: crypto.randomUUID(), feedId, seen: false }));
+    .map((post) => ({ ...post, id: uniqueId(), feedId, seen: false }));
   state.posts.push(...newPosts);
 };
 
@@ -68,7 +76,7 @@ form.addEventListener('submit', (e) => {
       return fetchFeed(url);
     })
     .then(({ feed, posts }) => {
-      const feedId = crypto.randomUUID();
+      const feedId = uniqueId();
       state.feeds.push({ id: feedId, url, ...feed });
       addNewPosts(feedId, posts);
       input.value = '';

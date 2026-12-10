@@ -83,6 +83,7 @@ const initView = (state) => {
               data-seen="${post.seen ? 'true' : 'false'}"
               data-post-id="${post.id}">
             <a href="${post.link}" target="_blank" rel="noopener noreferrer"
+               data-seen="${post.seen ? 'true' : 'false'}"
                class="text-blue-600 hover:underline ${post.seen ? '' : 'font-bold'}">${post.title}</a>
             <button
               type="button"
